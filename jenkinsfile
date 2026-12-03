@@ -1,0 +1,47 @@
+pipeline {
+    agent any
+	tools {
+		maven 'Maven3'
+		}
+	stages {
+	    stage('checkout'){
+		    steps {
+			      echo 'checkout source code'
+				  checkout scm
+				  }
+				}
+		stage('build'){
+		    steps {
+			      echo 'build maven application'
+			      sh 'mvn clean compile'
+				  }
+				}
+	    stage('test'){
+		    steps {
+			      echo 'test application'
+			      sh 'mvn test'
+				  }
+				}
+		stage('package'){
+		    steps {
+			      echo 'pcakaging application completed'
+				  sh 'mvn package'
+				  }
+				  }
+        stage('deploy'){
+		    steps {
+			      echo 'deploy application completed'
+				  sh 'ls -lh target/'
+				  }
+				}
+	}
+	post {
+	    always { 
+	         echo 'pipeline execution completed'
+	    }
+		     success {
+			      echo 'pipeline completed'
+				  }
+			 failure{
+			      echo 'pipeline failed'}
+				  }}
